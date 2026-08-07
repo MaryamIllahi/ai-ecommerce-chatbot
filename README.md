@@ -63,29 +63,6 @@ Finally, the chatbot was integrated into the e-commerce website, allowing users 
 8. The chatbot returns accurate answers about products, prices, features, stock availability, and FAQs directly on the website.
 
 
-# 📁 Project Structure
-
-
-AI-Ecommerce-Chatbot/
-│
-├── README.md
-├── n8n-workflow.json
-├── website/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-└── screenshots/
-
-# 🎯 Future Improvements
-
-- Order tracking
-- WhatsApp integration
-- Database integration
-- Multi-language support
-- Voice-enabled chatbot
-- Admin dashboard
-
-
 # 👩‍💻 Developed By
 
 *Maryam Illahi*

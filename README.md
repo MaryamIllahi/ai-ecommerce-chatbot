@@ -76,17 +76,6 @@ AI-Ecommerce-Chatbot/
 │   └── script.js
 └── screenshots/
 
-
-# 📸 Screenshots
-
-The repository includes screenshots of:
-
-- E-Commerce Website
-- AI Chatbot
-- n8n Workflow
-- Google Sheets Knowledge Base
-
-
 # 🎯 Future Improvements
 
 - Order tracking

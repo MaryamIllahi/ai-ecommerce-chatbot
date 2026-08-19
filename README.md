@@ -9,6 +9,8 @@ The chatbot provides automated customer support by answering product-related que
 The E-Commerce website is deployed using GitHub Pages.
 The AI chatbot backend is powered by an n8n workflow and currently runs locally during development. The exported n8n workflow is included in this repository for demonstration and reproducibility.
 
+https://github.com/MaryamIllahi/ai-ecommerce-chatbot.git
+
 # 📌 Project Overview
 
 This project was developed to create an intelligent customer support system for an E-Commerce website.

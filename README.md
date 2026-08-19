@@ -4,13 +4,6 @@ An AI-powered E-Commerce website integrated with an intelligent chatbot built us
 
 The chatbot provides automated customer support by answering product-related queries using information from the Google Sheets knowledge base.
 
-# 🌐 Deployment
-
-The E-Commerce website is deployed using GitHub Pages.
-The AI chatbot backend is powered by an n8n workflow and currently runs locally during development. The exported n8n workflow is included in this repository for demonstration and reproducibility.
-
-https://github.com/MaryamIllahi/ai-ecommerce-chatbot.git
-
 # 📌 Project Overview
 
 This project was developed to create an intelligent customer support system for an E-Commerce website.
@@ -88,6 +81,16 @@ The AI Agent uses *Google Gemini 2.5 Flash* as the chat model and *Simple Memory
 6. The AI Agent powered by Google Gemini 2.5 Flash generates the response.
 7. Simple Memory maintains conversation context.
 8. The chatbot displays the response directly on the website.
+
+# 🌐 Live Demo
+
+[View Live Website](https://maryamillahi.github.io/ai-ecommerce-chatbot/)
+
+# 🚀 Deployment
+
+The E-Commerce website is deployed using GitHub Pages.
+
+The AI chatbot backend is powered by an n8n workflow and currently runs locally during development. The exported n8n workflow is included in this repository for demonstration and reproducibility.
 
 # 🖥️ Website Screenshots
 

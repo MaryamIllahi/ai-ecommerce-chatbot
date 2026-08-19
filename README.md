@@ -4,6 +4,11 @@ An AI-powered E-Commerce website integrated with an intelligent chatbot built us
 
 The chatbot provides automated customer support by answering product-related queries using information from the Google Sheets knowledge base.
 
+# 🌐 Deployment
+
+The E-Commerce website is deployed using GitHub Pages.
+The AI chatbot backend is powered by an n8n workflow and currently runs locally during development. The exported n8n workflow is included in this repository for demonstration and reproducibility.
+
 # 📌 Project Overview
 
 This project was developed to create an intelligent customer support system for an E-Commerce website.

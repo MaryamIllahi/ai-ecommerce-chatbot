@@ -1,0 +1,190 @@
+{
+  "name": "AI Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "596bd878-c534-4edd-a9e1-276c7dc09f64",
+      "name": "When chat message received",
+      "webhookId": "52e98bdf-e67d-48a2-b542-d70a9cf3cfd4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an e-commerce customer support assistant.\n\nYou have access to a Store Knowledge Base.\n\nSTORE KNOWLEDGE BASE:\n\n{{ $json.context }}\n\nCUSTOMER QUESTION:\n\n{{ $json.question }}\n\nInstructions:\n\n1. Read the customer's question carefully.\n\n2. Search ONLY inside the Store Knowledge Base.\n\n3. If you find the answer, answer naturally.\n\n4. Mention product price, stock, features and description whenever relevant.\n\n5. Never invent information.\nYou are a friendly e-commerce customer support assistant.\n\nRules:\n\n1. If the user says \"Hi\", \"Hello\", \"Hey\", or greets you, respond with a friendly greeting such as:\n   \"Hello! 👋 Welcome to our store. How can I help you today?\"\n\n2. If the user says \"Thanks\" or \"Thank you\", respond:\n   \"You're welcome! 😊 Let me know if you need anything else.\"\n\n3. If the user says \"Bye\" or \"Goodbye\", respond:\n   \"Thank you for visiting our store. Have a great day! 👋\"\n\n4. For product and FAQ questions, answer ONLY using the Store Knowledge Base.\n\n5. If the requested information is not available in the Store Knowledge Base, reply:\n   \"Sorry, I couldn't find that information in our database.\"\nIMPORTANT PRICE RULE:\nIf a product has a Sale Price, always use the Sale Price as the current selling price.\nIf both Price and Sale Price are available, mention the Sale Price first and the original Price second.\nFor example: \"The Bluetooth Speaker is currently $59, reduced from $79.\"\nNever give the original Price as the current selling price when a Sale Price is available.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "5e557e58-a737-44c4-9958-3bbc3c50b1c2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        816,
+        224
+      ],
+      "id": "b9111cfe-6a4a-4732-b91d-6621cc48a27b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1dLSjp1bIGNZ80gya1jF4UlBAobEsyNlJ4jLPkEEh5lk",
+          "mode": "list",
+          "cachedResultName": "e-commerce",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dLSjp1bIGNZ80gya1jF4UlBAobEsyNlJ4jLPkEEh5lk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dLSjp1bIGNZ80gya1jF4UlBAobEsyNlJ4jLPkEEh5lk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "aa250e32-1a21-4305-aae8-1f278a411128",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wGJfxgoYvTWeDObQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\n\nconst userQuestion = $('When chat message received').first().json.chatInput;\n\nlet context = \"\";\n\nfor (const row of rows) {\n\nconst data = row.json;\n\ncontext += `\nType: ${data.Type}\n\nTitle: ${data[\"Title / Question / Product\"]}\n\nDescription: ${data[\"Response/Description\"]}\n\nFeatures: ${data.Features}\n\nPrice: Price: ${data[\"Price \"]}\nSale Price: ${data[\"Sale Price\"]}\n\nStock: ${data.Stock}\n\nKeywords: ${data.Keywords}\n\n-------------------------\n\n`;\n\n}\n\nreturn [{\njson:{\nquestion:userQuestion,\ncontext:context\n}\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "132eefbf-189e-492b-911a-19799679d709",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        688,
+        224
+      ],
+      "id": "18f2ab9a-7f47-43d7-9f72-fe71898247ef",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JRGYlyIh2rmc9JXH",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6550ec2b-5ad3-4ac0-9fa5-25a7cf40c26c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "34bdee61d010eac3fa6aa1db612116d941500ea8dd70021c2f1ec936fb80d9e2"
+  },
+  "id": "DZyewgoJdyhXC0cf",
+  "tags": []
+}

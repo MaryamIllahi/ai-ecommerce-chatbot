@@ -86,7 +86,7 @@ The AI Agent uses *Google Gemini 2.5 Flash* as the chat model and *Simple Memory
 
 🚀 **Live Website:** [View Live Website](https://maryamillahi.github.io/ai-ecommerce-chatbot/)
 
-🎥 **Chatbot Demo:** [Watch Chatbot Demo](./chatbot-demo.mp4)
+🎥 **Chatbot Demo:** [View Chatbot Demo](https://github.com/MaryamIllahi/ai-ecommerce-chatbot/blob/main/chatbot-demo.mp4)
 
 
 
